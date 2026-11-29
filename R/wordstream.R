@@ -52,7 +52,7 @@ wordstream <- function(data, width = NULL, height = NULL,
 #'   string and have \code{'px'} appended.
 #' @export
 wordstreamOutput <- function(outputId, width = '100%', height = '500px'){
-  htmlwidgets::shinyWidgetOutput(outputId, 'wordstream', width, height, package = 'wordstreamr')
+  htmlwidgets::shinyWidgetOutput(outputId, 'wordstreamr', width, height, package = 'wordstreamr')
 }
 
 #' Render a wordstream in Shiny

@@ -87,6 +87,7 @@ test_that("process_pdfs_for_wordstream funciona corretamente e lida com LLM", {
 
   # Usar mockery::stub para substituir a chamada `ollamar::generate`
   # dentro da nossa função `process_pdfs_for_wordstream` pela nossa mock_generate
+  stub(process_pdfs_for_wordstream, 'requireNamespace', function(package, ...) TRUE)
   stub(process_pdfs_for_wordstream, 'ollamar::generate', mock_generate)
   stub(process_pdfs_for_wordstream, 'ollamar::test_connection', TRUE)
   # Executar a função com a categorização LLM ativada

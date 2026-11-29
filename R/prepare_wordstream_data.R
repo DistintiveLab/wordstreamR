@@ -45,16 +45,16 @@ prepare_wordstream_data <- function(data, time_col, group_col, word_col, top_n =
   # 5. Transformar para a estrutura de lista aninhada final
   data_for_js <- formatted_data %>%
     group_by(date) %>%
-    nest(words_data = c(.data$topic, .data$text, .data$frequency)) %>%
+    nest(words_data = all_of(c("topic", "text", "frequency"))) %>%
     mutate(words = map(.data$words_data, function(df) {
       df %>%
         group_by(.data$topic) %>%
-        nest(words_df = c(.data$text, .data$frequency)) %>%
+        nest(words_df = all_of(c("text", "frequency"))) %>%
         mutate(words_list = map(.data$words_df, purrr::transpose)) %>%
-        select(.data$topic, .data$words_list) %>%
+        select(all_of(c("topic", "words_list"))) %>%
         tibble::deframe()
     })) %>%
-    select(.data$date, .data$words) %>%
+    select(all_of(c("date", "words"))) %>%
     mutate(date = as.character(.data$date)) %>%
     purrr::transpose() %>%
     map(~.x)

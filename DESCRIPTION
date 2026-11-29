@@ -1,6 +1,6 @@
 Package: wordstreamr
-Title: Creates Wordstreams from word frequency date data.frames
-Version: 0.1.1
+Title: Create Wordstream Visualizations from Word Frequency Data Frames
+Version: 0.1.2
 Authors@R: 
     person("Rodrigo", "Borges", , "rodrigo@borges.net.br", role = c("aut", "cre"))
 Description: Create 'WordStream' visualizations as 'htmlwidgets' to 
@@ -14,7 +14,10 @@ Description: Create 'WordStream' visualizations as 'htmlwidgets' to
     partir de fontes como arquivos PDF. Isto inclui funcionalidades para 
     extração de termos (n-grams), radicalização (stemming) e filtragem de 
     stopwords.
-License: GPL (>= 3) + file LICENSE
+License: GPL (>= 3)
+URL: https://github.com/distintivelab/wordstreamr,
+    https://distintivelab.github.io/wordstreamr/
+BugReports: https://github.com/distintivelab/wordstreamr/issues
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.3.2
@@ -22,8 +25,9 @@ Suggests:
     chatLLM,
     mockery,
     ollamar,
-    tm,
+    shiny,
     testthat (>= 3.0.0),
+    tm,
     withr
 Config/testthat/edition: 3
 Imports:

@@ -69,7 +69,7 @@ process_pdfs_for_wordstream <- function(folder_path,
       file_mtime = unlist(map(.data$file_info, "mtime")),
       date = coalesce(as.Date.POSIXct(as.numeric(.data$meta_created)), as.Date.POSIXct(as.numeric(.data$file_mtime)))
     ) %>%
-    select(.data$date, .data$text) %>%
+    select(all_of(c("date", "text"))) %>%
     filter(!is.na(.data$date))
 
   # --- 2. Blacklist Padrão ---
